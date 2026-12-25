@@ -45,6 +45,13 @@ jobs:
       - run: npm run build
       - run: ./gradlew buildPlugin
         working-directory: apps/intellij
+      - name: Check the plugin description
+        run: |
+          version=$(node -p "require('./package.json').version")
+          unzip -q -o apps/intellij/build/distributions/*.zip -d /tmp/plugin
+          unzip -p "/tmp/plugin/remapper/lib/remapper-$version.jar" META-INF/plugin.xml > /tmp/plugin.xml
+          grep -qF "<version>$version</version>" /tmp/plugin.xml
+          grep -qF "releases/tag/v$version\"" /tmp/plugin.xml
       - uses: actions/upload-artifact@v7
         with:
           name: intellij
