@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "your-publisher-id",
   "license": "UNLICENSED",
+  "repository": { "type": "git", "url": "https://github.com/nasrij/remapper.git", "directory": "apps/vscode" },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Other", "Formatters"],
   "keywords": ["json", "xml", "yaml", "csv", "transform", "mapping", "convert"],

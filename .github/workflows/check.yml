@@ -1,0 +1,54 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-and-vscode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node scripts/version.mjs --check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:screen
+      - run: npm run package:vscode
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vscode-and-web
+          path: |
+            dist/remapper.vsix
+            dist/standalone/remapper.html
+
+  intellij:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: npm ci
+      - run: npm run build
+      - run: ./gradlew buildPlugin
+        working-directory: apps/intellij
+      - uses: actions/upload-artifact@v7
+        with:
+          name: intellij
+          path: apps/intellij/build/distributions/*.zip
+      - name: Check against real IDEs
+        run: ./gradlew verifyPlugin
+        working-directory: apps/intellij

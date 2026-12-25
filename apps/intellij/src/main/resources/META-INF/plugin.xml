@@ -1,8 +1,6 @@
 <idea-plugin>
   <id>com.remapper.plugin</id>
   <name>Remapper: JSON, XML and YAML</name>
-  <version>0.1.0</version>
-  <idea-version since-build="241"/>
   <vendor>Your name</vendor>
   <description><![CDATA[
     Restructure JSON, XML, YAML, CSV and Excel data by dragging fields into the shape you want.

@@ -4,7 +4,8 @@ plugins {
 }
 
 group = "com.remapper"
-version = "0.1.0"
+// One version for everything: the one in the root package.json.
+version = Regex("\"version\": \"([^\"]+)").find(file("../../package.json").readText())!!.groupValues[1]
 
 repositories {
     mavenCentral()
@@ -12,7 +13,10 @@ repositories {
 }
 
 dependencies {
-    intellijPlatform { intellijIdeaCommunity("2024.1.7") }
+    intellijPlatform {
+        intellijIdeaCommunity("2024.1.7")
+        pluginVerifier()
+    }
 }
 
 kotlin {
@@ -24,12 +28,24 @@ kotlin {
     }
 }
 
+tasks.processResources {
+    val screen = file("src/main/resources/web/index.html")
+    doFirst { check(screen.exists()) { "The screen is missing. Run 'npm run build' in the project root first." } }
+}
+
 intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
         ideaVersion {
             sinceBuild = "241"
             untilBuild = provider { null }
+        }
+    }
+    // Checks the finished plugin against the oldest supported IDE and a newer one.
+    pluginVerification {
+        ides {
+            ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaCommunity, "2024.1.7")
+            ide(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaCommunity, "2025.2")
         }
     }
 }

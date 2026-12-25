@@ -1,7 +1,9 @@
 import { build } from 'esbuild';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 const ui = await build({
+  define: { __VERSION__: JSON.stringify(version) },
   entryPoints: ['packages/ui/src/main.tsx'], bundle: true, write: false, outdir: 'out', format: 'iife', target: 'es2022',
   jsx: 'automatic', jsxImportSource: 'preact', minify: true, legalComments: 'none', charset: 'ascii',
 });
@@ -19,4 +21,5 @@ put('apps/intellij/src/main/resources/web/index.html', fill(page, { fonts: '', c
 put('apps/vscode/dist/ui.js', js);
 put('apps/vscode/dist/ui.css', css);
 await build({ entryPoints: ['apps/vscode/src/extension.ts'], bundle: true, outfile: 'apps/vscode/dist/extension.cjs', platform: 'node', target: 'node18', format: 'cjs', external: ['vscode'], minify: true });
-console.log(`Built. Screen: ${Math.round(js.length / 1024)} KB`);
+put('dist/site/index.html', readFileSync('dist/standalone/remapper.html', 'utf8'));
+console.log(`Built ${version}. Screen: ${Math.round(js.length / 1024)} KB`);

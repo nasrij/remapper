@@ -208,6 +208,7 @@ export function App({ host }: { host: Host }) {
     <div class="app">
       <header class="head">
         <h1>Remapper</h1>
+        <span class="version">{__VERSION__}</span>
         <button class="btn sq" aria-label="Undo" title="Undo" disabled={!h.canUndo} onClick={h.undo}><Icon n="undo" /></button>
         <button class="btn sq" aria-label="Redo" title="Redo" disabled={!h.canRedo} onClick={h.redo}><Icon n="redo" /></button>
         <span class="grow" />

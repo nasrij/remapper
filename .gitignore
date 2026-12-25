@@ -3,3 +3,5 @@ dist/
 *.vsix
 .gradle/
 build/
+apps/intellij/src/main/resources/web/
+.intellijPlatform/

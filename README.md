@@ -1,5 +1,7 @@
 # Remapper
 
+**[Open the web app](https://nasrij.github.io/remapper/)** or download the plugins from the [latest release](https://github.com/nasrij/remapper/releases/latest).
+
 Restructure JSON, XML, YAML, CSV and Excel data by dragging fields. One engine and one screen, used in three places.
 
 | Folder | What it is |
@@ -25,6 +27,19 @@ After a change to the screen, run `npm run build` before building either plugin.
 
 `*.remap.json` files hold the structure, formulas and format settings, never the data. Ids are left out and the order is fixed, so they are easy to compare in Git.
 
-## Publishing
+## Releases
+
+Everything shares one version: the one in the root `package.json`. It follows semantic versioning: patch for fixes, minor for new features, major for changes that break existing mapping files.
+
+To release, open **Actions > Release > Run workflow** on GitHub and choose patch, minor, major or current. It then:
+
+1. runs all tests and builds the web app and both plugins
+2. raises the version, commits it and adds a tag such as `v0.2.0`
+3. creates a GitHub release with the VS Code extension, the IntelliJ plugin and the offline page
+4. updates the web app on GitHub Pages
+
+If a test or build fails, nothing is released. Every push and pull request also runs the tests and builds.
+
+## Publishing to the marketplaces
 
 Replace `your-publisher-id` in `apps/vscode/package.json` and `Your name` in `apps/intellij/src/main/resources/META-INF/plugin.xml`, and choose a license.

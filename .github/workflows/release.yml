@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: What to raise (current releases the version as it is now)
+        type: choice
+        options: [patch, minor, major, current]
+        default: patch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: npm ci
+
+      - name: Set the version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          if [ "$BUMP" != current ]; then npm version "$BUMP" --no-git-tag-version; fi
+          node scripts/version.mjs
+          version=$(node -p "require('./package.json').version")
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "::error::Version $version is already released. Choose patch, minor or major."; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # Everything is tested and built before anything is made public.
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:screen
+      - run: npm run package:vscode
+      - run: ./gradlew buildPlugin verifyPlugin
+        working-directory: apps/intellij
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist/site }
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir out
+          cp dist/remapper.vsix "out/remapper-vscode-$VERSION.vsix"
+          cp dist/standalone/remapper.html "out/remapper-web-$VERSION.html"
+          cp apps/intellij/build/distributions/*.zip "out/remapper-intellij-$VERSION.zip"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json apps/vscode/package.json
+          git diff --cached --quiet || git commit -m "Release $VERSION"
+          git tag -a "v$VERSION" -m "Remapper $VERSION"
+          git push --atomic origin HEAD:main "v$VERSION"
+          cat > notes.md <<EOF
+          **Web app:** open https://nasrij.github.io/remapper/, or download \`remapper-web-$VERSION.html\` to use it offline.
+
+          **VS Code:** Extensions > ... > Install from VSIX, then choose \`remapper-vscode-$VERSION.vsix\`.
+
+          **IntelliJ and other JetBrains editors (2024.1 or newer):** Settings > Plugins > gear icon > Install Plugin from Disk, then choose \`remapper-intellij-$VERSION.zip\`.
+          EOF
+          gh release create "v$VERSION" out/* --title "Remapper $VERSION" --notes-file notes.md --generate-notes --verify-tag
+
+  website:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
