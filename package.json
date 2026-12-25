@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "node build.mjs",
-    "package:vscode": "npm run build && cd apps/vscode && vsce package --no-dependencies --skip-license -o ../../dist/remapper.vsix",
+    "package:vscode": "npm run build && cp LICENSE apps/vscode/ && cd apps/vscode && vsce package --no-dependencies -o ../../dist/remapper.vsix",
     "test:screen": "npm run build && node test/screen.mjs",
     "version": "node scripts/version.mjs && git add apps/vscode/package.json"
   },
@@ -29,5 +29,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/nasrij/remapper.git"
-  }
+  },
+  "license": "MIT"
 }

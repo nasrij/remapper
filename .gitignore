@@ -5,3 +5,4 @@ dist/
 build/
 apps/intellij/src/main/resources/web/
 .intellijPlatform/
+apps/vscode/LICENSE

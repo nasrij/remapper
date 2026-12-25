@@ -42,4 +42,10 @@ If a test or build fails, nothing is released. Every push and pull request also 
 
 ## Publishing to the marketplaces
 
-Replace `your-publisher-id` in `apps/vscode/package.json` and `Your name` in `apps/intellij/src/main/resources/META-INF/plugin.xml`, and choose a license.
+**JetBrains:** the first version is uploaded by hand at [plugins.jetbrains.com](https://plugins.jetbrains.com/author/me). After that, tick **Also publish to JetBrains Marketplace** when you run a release. It uses the repository secret `PUBLISH_TOKEN`.
+
+**VS Code:** replace `your-publisher-id` in `apps/vscode/package.json` with your publisher ID first.
+
+## License
+
+[MIT](LICENSE)

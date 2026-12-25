@@ -36,6 +36,7 @@ tasks.processResources {
 intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
+        changeNotes = "<p>See <a href=\"https://github.com/nasrij/remapper/releases/tag/v$version\">what changed in version $version</a>.</p>"
         ideaVersion {
             sinceBuild = "241"
             untilBuild = provider { null }
