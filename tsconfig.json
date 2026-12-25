@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], "strict": true, "noEmit": true,
+    "jsx": "react-jsx", "jsxImportSource": "preact", "skipLibCheck": true,
+    "types": ["node", "vscode"], "allowImportingTsExtensions": true
+  },
+  "include": ["packages", "apps/vscode/src", "apps/web"]
+}

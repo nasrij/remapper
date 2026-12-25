@@ -1,0 +1,26 @@
+{
+  "name": "remapper",
+  "displayName": "Remapper: JSON, XML and YAML",
+  "description": "Restructure JSON, XML, YAML, CSV and Excel data by dragging fields. Works offline.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Formatters"],
+  "keywords": ["json", "xml", "yaml", "csv", "transform", "mapping", "convert"],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "remapper.open", "title": "Open Empty", "category": "Remapper" },
+      { "command": "remapper.openWith", "title": "Open in Remapper", "category": "Remapper" }
+    ],
+    "menus": {
+      "explorer/context": [{ "command": "remapper.openWith", "group": "navigation@50", "when": "resourceExtname =~ /^\\.(json|jsonl|ndjson|geojson|xml|ya?ml|csv|tsv|xlsx|xlsm)$/i" }],
+      "editor/context": [{ "command": "remapper.openWith", "group": "1_modification@50" }],
+      "editor/title/context": [{ "command": "remapper.openWith", "group": "3_open@50" }],
+      "commandPalette": [{ "command": "remapper.openWith", "when": "editorIsOpen" }]
+    }
+  },
+  "files": ["dist", "README.md"]
+}
