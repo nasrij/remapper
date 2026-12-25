@@ -2,7 +2,7 @@
   "name": "remapper",
   "displayName": "Remapper: JSON, XML and YAML",
   "description": "Restructure JSON, XML, YAML, CSV and Excel data by dragging fields. Works offline.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "your-publisher-id",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/nasrij/remapper.git", "directory": "apps/vscode" },
