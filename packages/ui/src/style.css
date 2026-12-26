@@ -1,20 +1,23 @@
-:root{color-scheme:light dark;
---bg:var(--vscode-editor-background,light-dark(#fff,#0b0c0b));
---ink:var(--vscode-foreground,light-dark(#0a0a0a,#f1f5f2));
---dim:var(--vscode-descriptionForeground,light-dark(#4f5752,#a3aea7));
---line:var(--vscode-panel-border,light-dark(#d9dedb,#2b312d));
---field:var(--vscode-sideBar-background,light-dark(#b8f5d0,#10291b));
---card:var(--vscode-editor-background,light-dark(#fff,#0b0c0b));
---soft:var(--vscode-list-hoverBackground,light-dark(#eff3f0,#1b211d));
---main:var(--vscode-button-background,light-dark(#0a0a0a,#b8f5d0));
---on-main:var(--vscode-button-foreground,light-dark(#fff,#0a0a0a));
---focus:var(--vscode-focusBorder,light-dark(#0a0a0a,#b8f5d0));
---mark:var(--vscode-charts-green,light-dark(#0b8a4a,#6fe3a0));
---bad:var(--vscode-errorForeground,light-dark(#b3141d,#ff9a94));
+/* No light-dark() here: IntelliJ 2024.1 and older VS Code have a built-in browser that does not know it. */
+html{color-scheme:light}
+body{--c0:#fff;--c1:#0a0a0a;--c2:#4f5752;--c3:#d9dedb;--c4:#b8f5d0;--c5:#eff3f0;--c6:#0a0a0a;--c7:#fff;--c8:#0b8a4a;--c9:#b3141d;--c10:#0b6e3c;--c11:#7a4a00;
+--bg:var(--vscode-editor-background,var(--c0));
+--ink:var(--vscode-foreground,var(--c1));
+--dim:var(--vscode-descriptionForeground,var(--c2));
+--line:var(--vscode-panel-border,var(--c3));
+--field:var(--vscode-sideBar-background,var(--c4));
+--card:var(--vscode-editor-background,var(--c0));
+--soft:var(--vscode-list-hoverBackground,var(--c5));
+--main:var(--vscode-button-background,var(--c6));
+--on-main:var(--vscode-button-foreground,var(--c7));
+--focus:var(--vscode-focusBorder,var(--c6));
+--mark:var(--vscode-charts-green,var(--c8));
+--bad:var(--vscode-errorForeground,var(--c9));
 --box:var(--vscode-input-background,var(--card));
 --ui:var(--vscode-font-family,Inter,system-ui,sans-serif);
 --mono:var(--vscode-editor-font-family,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]){color-scheme:dark}html:not([data-theme=light]) body:not(.vscode-light){--c0:#0b0c0b;--c1:#f1f5f2;--c2:#a3aea7;--c3:#2b312d;--c4:#10291b;--c5:#1b211d;--c6:#b8f5d0;--c7:#0a0a0a;--c8:#6fe3a0;--c9:#ff9a94;--c10:#9beebc;--c11:#f0c987}}
+html[data-theme=dark]{color-scheme:dark}html[data-theme=dark] body,body.vscode-dark,body.vscode-high-contrast:not(.vscode-high-contrast-light){--c0:#0b0c0b;--c1:#f1f5f2;--c2:#a3aea7;--c3:#2b312d;--c4:#10291b;--c5:#1b211d;--c6:#b8f5d0;--c7:#0a0a0a;--c8:#6fe3a0;--c9:#ff9a94;--c10:#9beebc;--c11:#f0c987}
 body.vscode-light{color-scheme:light}body.vscode-dark,body.vscode-high-contrast{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -101,7 +104,7 @@ summary{cursor:pointer;font-size:13px;margin-bottom:6px}
 .issues button{text-align:left;border:0;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
 .result{margin:0 -16px;padding:0 16px 16px;border-top:1px solid var(--line)}
 pre{margin:12px 0 0;font:13px/1.55 var(--mono);white-space:pre;tab-size:2}
-pre i{font-style:normal}pre .k{font-weight:700}pre .s{color:var(--vscode-debugTokenExpression-string,light-dark(#0b6e3c,#9beebc))}pre .n{color:var(--vscode-debugTokenExpression-number,light-dark(#7a4a00,#f0c987))}
+pre i{font-style:normal}pre .k{font-weight:700}pre .s{color:var(--vscode-debugTokenExpression-string,var(--c10))}pre .n{color:var(--vscode-debugTokenExpression-number,var(--c11))}
 table{border-collapse:collapse;font-size:13px;margin-top:12px}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
 .tiny{width:84px}
 .note{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;display:flex;gap:14px;max-width:min(92vw,560px)}

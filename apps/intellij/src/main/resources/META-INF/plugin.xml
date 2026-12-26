@@ -1,4 +1,4 @@
-<idea-plugin>
+<idea-plugin url="https://github.com/nasrij/remapper">
   <id>com.remapper.plugin</id>
   <name>Remapper: JSON, XML and YAML</name>
   <vendor url="https://github.com/nasrij/remapper">nasrij</vendor>

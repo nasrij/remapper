@@ -139,7 +139,11 @@ class RemapperEditor(private val project: Project, private val tab: RemapperFile
         color("editor-background", background)
         color("sideBar-background", UIManager.getColor("Panel.background"))
         color("foreground", UIManager.getColor("Label.foreground"))
-        color("descriptionForeground", UIManager.getColor("Component.infoForeground"))
+        // IntelliJ's own gray is hard to read at this size, so quieter text is mixed from the two main colors.
+        UIManager.getColor("Label.foreground")?.let { f ->
+            fun mix(a: Int, b: Int) = (a * 0.74 + b * 0.26).toInt()
+            color("descriptionForeground", Color(mix(f.red, background.red), mix(f.green, background.green), mix(f.blue, background.blue)))
+        }
         color("panel-border", UIManager.getColor("Component.borderColor"))
         color("button-background", UIManager.getColor("Button.default.startBackground"))
         color("button-foreground", UIManager.getColor("Button.default.foreground"))

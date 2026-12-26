@@ -11,10 +11,14 @@ cat > ~/.config/openbox/rc.xml <<'X'
 X
 openbox > /dev/null 2>&1 &
 node test/ide/samples.mjs /tmp/demo-shop
-(cd apps/intellij && REMAPPER_TOUR=/tmp/demo-shop ./gradlew runIde > "$OUT/ide.log" 2>&1) &
+(cd apps/intellij && REMAPPER_TOUR=/tmp/demo-shop ./gradlew runTour > "$OUT/ide.log" 2>&1) &
 node test/ide/tour.mjs
 code=$?
 import -window root "$OUT/last.png"
-cp apps/intellij/build/idea-sandbox/*/log/idea.log "$OUT/" 2> /dev/null || find apps/intellij -name idea.log -exec cp {} "$OUT/" \;
+if [ -f "$OUT/drag.mkv" ]; then
+  ffmpeg -loglevel error -y -i "$OUT/drag.mkv" -vf "setpts=0.62*PTS,fps=9,scale=1200:760:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" "$OUT/drag.gif"
+  rm "$OUT/drag.mkv"; ls -la "$OUT/drag.gif"
+fi
+find apps/intellij/build -name idea.log -exec cp {} "$OUT/" \;
 grep -nE "Remapper|remapper|ERROR|SEVERE" "$OUT/idea.log" | cut -c1-300 | tail -40
 exit $code
