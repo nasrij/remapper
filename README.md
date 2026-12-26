@@ -4,6 +4,8 @@
 
 Restructure JSON, XML, YAML, CSV and Excel data by dragging fields. One engine and one screen, used in three places.
 
+![Dragging address fields into a new object in IntelliJ](apps/intellij/marketplace/drag.gif)
+
 | Folder | What it is |
 |---|---|
 | `packages/engine` | Reads formats, applies mappings, runs formulas, writes output. No screen code. |
@@ -43,6 +45,8 @@ If a test or build fails, nothing is released. Every push and pull request also 
 ## Publishing to the marketplaces
 
 **JetBrains:** the first version is uploaded by hand at [plugins.jetbrains.com](https://plugins.jetbrains.com/author/me). After that, tick **Also publish to JetBrains Marketplace** when you run a release. It uses the repository secret `PUBLISH_TOKEN`.
+
+The listing text, tags and pictures are in [`apps/intellij/marketplace`](apps/intellij/marketplace/README.md).
 
 **VS Code:** replace `your-publisher-id` in `apps/vscode/package.json` with your publisher ID first.
 

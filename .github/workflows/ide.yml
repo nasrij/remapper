@@ -1,10 +1,8 @@
 name: Try in IntelliJ
 
-# Opens the plugin in a real IntelliJ, uses it and keeps the pictures. Start it by hand, or push to a branch called listing.
+# Opens the plugin in a real IntelliJ, uses it and keeps the pictures. Start it by hand.
 on:
   workflow_dispatch:
-  push:
-    branches: [listing]
 
 permissions:
   contents: write
