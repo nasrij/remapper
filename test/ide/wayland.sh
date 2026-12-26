@@ -19,6 +19,10 @@ export WAYLAND_DISPLAY=$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-? | head -1)"
 unzip -q "$zip" -d "$work/plugins"
 printf 'idea.%s.path=%s\n' config "$work/config" system "$work/system" plugins "$work/plugins" log "$work/log" > "$work/idea.properties"
 echo '<application />' > "$work/config/options/other.xml"
+# F9 opens Remapper: the search pop-up does not take simulated typing on Wayland.
+mkdir -p "$work/config/keymaps" "$work/config/options/linux"
+echo '<keymap version="1" name="tour" parent="$default"><action id="Remapper.OpenWith"><keyboard-shortcut first-keystroke="F9" /></action></keymap>' > "$work/config/keymaps/tour.xml"
+echo '<application><component name="KeymapManager"><active_keymap name="tour" /></component></application>' | tee "$work/config/options/keymap.xml" > "$work/config/options/linux/keymap.xml"
 cat > "$work/vmoptions" <<'X'
 -Didea.initially.ask.config=never
 -Xmx2g
@@ -32,8 +36,8 @@ cat > "$work/vmoptions" <<'X'
 X
 IDEA_PROPERTIES="$work/idea.properties" IDEA_VM_OPTIONS="$work/vmoptions" "$IDE_HOME/bin/idea.sh" /tmp/demo-shop /tmp/demo-shop/shop.yml > "$OUT/$name-ide.log" 2>&1 &
 sleep 110; grim "$OUT/$name-1-started.png"
-wtype -M ctrl -M shift -k a -m shift -m ctrl; sleep 2; wtype -d 40 "Open in Remapper"; sleep 3; grim "$OUT/$name-2-action.png"; wtype -k Return; sleep 12
-grim "$OUT/$name-3-remapper.png"
+wtype -k F9; sleep 5; wtype -k F9; sleep 15
+grim "$OUT/$name-2-remapper.png"
 grep -E "toolkit:|JCEF has been started|chromium args|JBUIScale - System" -i "$work/log/idea.log" | cut -c1-900
 node -e '
 (async()=>{const p=(await (await fetch("http://127.0.0.1:9222/json")).json()).filter(p=>p.type==="page");for(const t of p){const s=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>s.onopen=r);s.onmessage=e=>{console.log("page",JSON.parse(e.data).result?.result?.value);s.close()};s.send(JSON.stringify({id:1,method:"Runtime.evaluate",params:{expression:"JSON.stringify([innerWidth,innerHeight,devicePixelRatio,!!document.querySelector(\".app\")])"}}))}})()' || true
