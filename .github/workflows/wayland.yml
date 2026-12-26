@@ -1,0 +1,41 @@
+name: Try on a scaled Wayland screen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [wayland-scale]
+
+permissions:
+  contents: write
+
+jobs:
+  wayland:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TOUR_IDE: '2026.3'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: npm ci
+      - run: npm run build
+      - run: ./gradlew buildPlugin
+        working-directory: apps/intellij
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sway grim wtype libnss3 libatk-bridge2.0-0 libcups2 libxkbcommon0 libgbm1 fonts-inter fonts-jetbrains-mono
+      - run: |
+          mkdir -p /tmp/ide
+          curl -sSfL "https://download.jetbrains.com/idea/idea-$TOUR_IDE.tar.gz" | tar -xz -C /tmp/ide --strip-components=1
+          curl -sSfLo /tmp/before.zip https://github.com/nasrij/remapper/releases/download/v0.1.4/remapper-intellij-0.1.4.zip
+      - run: IDE_HOME=/tmp/ide ./test/ide/wayland.sh /tmp/before.zip before
+      - run: IDE_HOME=/tmp/ide ./test/ide/wayland.sh "$(ls apps/intellij/build/distributions/*.zip)" after
+      - name: Save the pictures to a branch
+        if: always()
+        run: |
+          cd dist/ide && git init -q -b ide-pictures-wayland
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Pictures from run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ide-pictures-wayland

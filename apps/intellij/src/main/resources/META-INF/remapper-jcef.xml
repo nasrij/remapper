@@ -1,2 +1,6 @@
-<!-- Needed by the optional dependency on the built-in browser. Intentionally empty. -->
-<idea-plugin/>
+<!-- Only read when the built-in browser is a separate plugin, so from 2025.3.1 on. -->
+<idea-plugin>
+  <extensions defaultExtensionNs="com.intellij">
+    <jcef.appRequiredArgumentsProvider implementation="com.remapper.plugin.WaylandBrowserFix"/>
+  </extensions>
+</idea-plugin>
