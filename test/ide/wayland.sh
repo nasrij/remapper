@@ -15,7 +15,7 @@ default_border none
 X
 sway -c "$work/sway" > "$OUT/$name-sway.log" 2>&1 &
 sleep 4
-export WAYLAND_DISPLAY=$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-? | head -1)")
+export XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY=$(basename "$(ls "$XDG_RUNTIME_DIR"/wayland-? | head -1)")
 unzip -q "$zip" -d "$work/plugins"
 printf 'idea.%s.path=%s\n' config "$work/config" system "$work/system" plugins "$work/plugins" log "$work/log" > "$work/idea.properties"
 echo '<application />' > "$work/config/options/other.xml"
@@ -33,6 +33,7 @@ cat > "$work/vmoptions" <<'X'
 -Dide.show.tips.on.startup.default.value=false
 -Dide.browser.jcef.debug.port=9222
 -Dide.browser.jcef.sandbox.enable=false
+-Dide.browser.jcef.log.level=info
 X
 IDEA_PROPERTIES="$work/idea.properties" IDEA_VM_OPTIONS="$work/vmoptions" "$IDE_HOME/bin/idea.sh" /tmp/demo-shop /tmp/demo-shop/shop.yml > "$OUT/$name-ide.log" 2>&1 &
 sleep 110; grim "$OUT/$name-1-started.png"
@@ -44,5 +45,5 @@ grim "$OUT/$name-2-remapper.png"
 grep -E "toolkit:|JCEF has been started|chromium args|JBUIScale - System" -i "$work/log/idea.log" | cut -c1-900
 node -e '
 (async()=>{const p=(await (await fetch("http://127.0.0.1:9222/json")).json()).filter(p=>p.type==="page");for(const t of p){const s=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>s.onopen=r);s.onmessage=e=>{console.log("page",JSON.parse(e.data).result?.result?.value);s.close()};s.send(JSON.stringify({id:1,method:"Runtime.evaluate",params:{expression:"JSON.stringify([innerWidth,innerHeight,devicePixelRatio,!!document.querySelector(\".app\")])"}}))}})()' || true
-cp "$work/log/idea.log" "$OUT/$name-idea.log"
+cp "$work/log/idea.log" "$OUT/$name-idea.log"; for f in "$work"/log/jcef*.log; do cp "$f" "$OUT/$name-$(basename "$f" | sed "s/_[0-9]*//")"; done
 pkill -f "$work" ; sleep 3; swaymsg exit 2> /dev/null; sleep 2
