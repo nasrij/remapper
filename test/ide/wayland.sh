@@ -36,7 +36,7 @@ cat > "$work/vmoptions" <<'X'
 X
 IDEA_PROPERTIES="$work/idea.properties" IDEA_VM_OPTIONS="$work/vmoptions" "$IDE_HOME/bin/idea.sh" /tmp/demo-shop /tmp/demo-shop/shop.yml > "$OUT/$name-ide.log" 2>&1 &
 sleep 110; grim "$OUT/$name-1-started.png"
-wtype -M ctrl -M shift -k a -m shift -m ctrl; sleep 20
+wtype -k Escape; sleep 1; wtype -k Escape; sleep 1; wtype -M ctrl -M shift -k a -m shift -m ctrl; sleep 20
 grim "$OUT/$name-2-remapper.png"
 grep -E "toolkit:|JCEF has been started|chromium args|JBUIScale - System" -i "$work/log/idea.log" | cut -c1-900
 node -e '
