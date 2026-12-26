@@ -7,7 +7,7 @@ on:
     branches: [listing]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   tour:
@@ -28,3 +28,12 @@ jobs:
         with:
           name: ide-tour
           path: dist/ide
+      # Pictures go to their own branch, without history, so they never end up in the source by accident.
+      - name: Save the pictures to the branch ide-pictures
+        if: always()
+        run: |
+          cd dist/ide && git init -q -b ide-pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Pictures from run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ide-pictures
