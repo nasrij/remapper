@@ -90,7 +90,7 @@ console.log('ok   real drags');
 
 // ---- put the result back
 await click('.preview .bar button', 'Open in new tab'); await sleep(2500); shot('d-new-tab'); console.log('ok   new tab opened, see picture d');
-key('ctrl+F4'); await sleep(1000);
+x('mousemove', 262, 69); x('click', 1); await sleep(1200); // the Remapper tab
 await until('Remapper again', () => page(() => document.visibilityState === 'visible'), 10);
 await click('.preview .bar button', 'Replace original'); await sleep(2000); key('ctrl+s'); await sleep(1500); shot('5-replaced');
 assert.deepEqual(JSON.parse(readFileSync('/tmp/demo-shop/addresses.json', 'utf8'))[3], { name: 'Dirk Bakker', address: { street: 'Rokin', houseNumber: 3, zip: '1012 KT', city: 'Amsterdam' } });

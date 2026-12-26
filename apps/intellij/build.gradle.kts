@@ -33,26 +33,6 @@ tasks.processResources {
     doFirst { check(screen.exists()) { "The screen is missing. Run 'npm run build' in the project root first." } }
 }
 
-// Used by test/ide: opens a sample project without first-start questions, so a script can operate the IDE.
-System.getenv("REMAPPER_TOUR")?.let { project ->
-    intellijPlatformTesting.runIde.register("runTour") {
-        type = org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaCommunity
-        version = System.getenv("TOUR_IDE")
-        task {
-            args(project)
-            systemProperties(
-                "jb.consents.confirmation.enabled" to "false",
-                "jb.privacy.policy.text" to "<!--999.999-->",
-                "idea.trust.all.projects" to "true",
-                "ide.show.tips.on.startup.default.value" to "false",
-                "ide.experimental.ui" to "true",
-                "ide.browser.jcef.debug.port" to "9222",
-                "ide.browser.jcef.sandbox.enable" to "false",
-            )
-        }
-    }
-}
-
 intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
