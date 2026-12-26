@@ -1,9 +1,10 @@
 name: Try on a scaled Wayland screen
 
+# Compares version 0.1.4, without the fix in WaylandBrowserFix.kt, with the current code. Start it by hand,
+# for example with a new IntelliJ version, to see whether the fix is still needed.
+
 on:
   workflow_dispatch:
-  push:
-    branches: [wayland-scale]
 
 permissions:
   contents: write
