@@ -1,0 +1,13 @@
+JCEF_I(33:42:119): CefApp: set state NEW
+JCEF_I(33:42:120): Start native cef_server with cache path: /tmp/wl-before/system/jcef_cache_temp
+JCEF_I(33:42:122): Native server logging: level 'debug', stream: 'file '/tmp/wl-before/log/jcef_3113.log''
+23:33:42.147 [I][main] Init ServerApplication with transport: port 30000.
+23:33:42.147 [I][main] Install SIGNAL handlers.
+23:33:42.148 [D][main] OnBeforeCommandLineProcessing: original command line:
+ --no-sandbox --lang=en-US --log-file=/tmp/wl-before/log/jcef_chromium_3113.log --log-severity=info --remote-debugging-port=9222 --disable-features=GlicActorUi,AutofillActorMode,LensOverlay,KillOnInvalidNavigationHeaders
+23:33:42.148 [D][main] OnBeforeCommandLineProcessing: additional command line switches:
+no-proxy-server, disable-gpu-process-crash-limit, disable-site-isolation-trials, remote-allow-origins|*, autoplay-policy|no-user-gesture-required, 
+23:33:42.374 [I][main] CEF is initialized, version: 150.0.14.3547_9df0879ddc3d775be97eb5bcc5cc834985a7e7e6
+JCEF_I(33:42:564): cef_server version: 150.0.14.3547_9df0879ddc3d775be97eb5bcc5cc834985a7e7e6
+JCEF_I(33:42:633): CefApp(port_30000): set state INITIALIZED
+JCEF_I(33:42:635): CefApp(port_30000): connected to CefServer. JCEF version: remote_150.0.14.3547_9df0879ddc3d775be97eb5bcc5cc834985a7e7e6
