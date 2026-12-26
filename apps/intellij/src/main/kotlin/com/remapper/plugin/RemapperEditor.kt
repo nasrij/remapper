@@ -39,6 +39,9 @@ import javax.swing.JLabel
 import javax.swing.SwingConstants
 import javax.swing.UIManager
 
+/** False, instead of an error, when the browser plugin is turned off or missing. */
+private fun hasBrowser() = try { JBCefApp.isSupported() } catch (_: LinkageError) { false }
+
 class RemapperEditorProvider : FileEditorProvider, DumbAware {
     override fun accept(project: Project, file: VirtualFile) = file is RemapperFile
     override fun createEditor(project: Project, file: VirtualFile): FileEditor = RemapperEditor(project, file as RemapperFile)
@@ -48,9 +51,9 @@ class RemapperEditorProvider : FileEditorProvider, DumbAware {
 
 class RemapperEditor(private val project: Project, private val tab: RemapperFile) : UserDataHolderBase(), FileEditor {
     private val gson = Gson()
-    private val browser: JBCefBrowser? = if (JBCefApp.isSupported()) JBCefBrowser() else null
+    private val browser: JBCefBrowser? = if (hasBrowser()) JBCefBrowser() else null
     private val view: JComponent = browser?.component
-        ?: JLabel("Remapper needs the built-in browser, which this editor does not have.", SwingConstants.CENTER)
+        ?: JLabel("Remapper needs the built-in browser. Turn on the plugin \"Web Browser (JCEF)\" in Settings > Plugins and restart.", SwingConstants.CENTER)
 
     init {
         if (browser != null) {

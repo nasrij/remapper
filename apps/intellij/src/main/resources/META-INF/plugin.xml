@@ -16,6 +16,8 @@
     <p><a href="https://github.com/nasrij/remapper">Source code</a> | <a href="https://github.com/nasrij/remapper/issues">Report a problem</a></p>
   ]]></description>
   <depends>com.intellij.modules.platform</depends>
+  <!-- From 2026.2 on, the built-in browser is a separate bundled plugin. It is optional here because older versions do not know this name. -->
+  <depends optional="true" config-file="remapper-jcef.xml">com.intellij.modules.jcef</depends>
   <extensions defaultExtensionNs="com.intellij">
     <fileEditorProvider implementation="com.remapper.plugin.RemapperEditorProvider"/>
   </extensions>

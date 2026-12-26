@@ -112,5 +112,11 @@ await click('#p-name'); key('ctrl+a'); type('total'); await click('#p-expr'); ty
 await away(); shot('4-formula');
 assert.equal((await result())[0].line[0].total, 19.9);
 console.log('ok   formula on XML');
+
+// ---- YAML with several lists
+await remap('shop.yml'); await sleep(7500);
+await drag(field('name'), ['.dropzone']); await drag(field('city'), node('Output')); shot('f-yaml');
+assert.deepEqual(await result(), [{ name: 'Alice Example', city: 'Berlin' }, { name: 'Karim Example', city: 'Paris' }]);
+console.log('ok   YAML');
 console.log('done');
 process.exit(0);

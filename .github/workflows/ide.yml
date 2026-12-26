@@ -1,8 +1,12 @@
 name: Try in IntelliJ
 
-# Opens the plugin in a real IntelliJ, uses it and keeps the pictures. Start it by hand.
+# Opens the plugin in a real IntelliJ, uses it and keeps the pictures. Runs when the plugin changes, or by hand.
+# This matters: the Plugin Verifier does not notice when a class exists but is hidden from the plugin.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apps/intellij/**', 'test/ide/**']
 
 permissions:
   contents: write
@@ -14,8 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The oldest supported version and a newer one.
-        ide: ['2024.1.7', '2025.2']
+        # The oldest supported version, one in between and the newest.
+        ide: ['2024.1.7', '2025.2', '2026.3']
     env:
       TOUR_IDE: ${{ matrix.ide }}
     steps:

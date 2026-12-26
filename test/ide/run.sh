@@ -14,7 +14,12 @@ node test/ide/samples.mjs /tmp/demo-shop
 # The official IDE with the finished plugin, in empty folders, without first-start questions.
 work=/tmp/ide-$TOUR_IDE
 mkdir -p "$work/ide" "$work/plugins"
-curl --silent --show-error --fail --location "https://download.jetbrains.com/idea/ideaIC-$TOUR_IDE.tar.gz" | tar -xz -C "$work/ide" --strip-components=1 || exit 1
+# Up to 2025.2 there was a free edition called ideaIC. Since 2025.3 there is one download.
+for name in ideaIC idea ideaIU; do
+  curl --silent --show-error --fail --location -o "$work/ide.tar.gz" "https://download.jetbrains.com/idea/$name-$TOUR_IDE.tar.gz" && break
+done
+tar -xzf "$work/ide.tar.gz" -C "$work/ide" --strip-components=1 || exit 1
+rm "$work/ide.tar.gz"
 unzip -q apps/intellij/build/distributions/*.zip -d "$work/plugins"
 printf 'idea.%s.path=%s\n' config "$work/config" system "$work/system" plugins "$work/plugins" log "$work/log" > "$work/idea.properties"
 mkdir -p "$work/config/options"

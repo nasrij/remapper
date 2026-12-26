@@ -20,3 +20,27 @@ writeFileSync(`${dir}/orders.xml`, `<?xml version="1.0"?>
   </order>
 </orders>
 `);
+writeFileSync(`${dir}/shop.yml`, `# Made-up sample data
+users:
+  - id: 1
+    name: Alice Example
+    active: false
+    address:
+      city: Berlin
+      country: "DE"
+    createdAt: "2026-12-13T13:43:00Z"
+  - id: 2
+    name: Karim Example
+    active: true
+    address:
+      city: Paris
+      country: "FR"
+    createdAt: "2026-12-09T09:36:00Z"
+orders:
+  - id: 1
+    userId: 2
+    items:
+      - productId: 7
+        quantity: 3
+    total: 51.90
+`);
