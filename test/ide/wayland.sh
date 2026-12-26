@@ -36,7 +36,10 @@ cat > "$work/vmoptions" <<'X'
 X
 IDEA_PROPERTIES="$work/idea.properties" IDEA_VM_OPTIONS="$work/vmoptions" "$IDE_HOME/bin/idea.sh" /tmp/demo-shop /tmp/demo-shop/shop.yml > "$OUT/$name-ide.log" 2>&1 &
 sleep 110; grim "$OUT/$name-1-started.png"
-wtype -k Escape; sleep 1; wtype -k Escape; sleep 1; wtype -M ctrl -M shift -k a -m shift -m ctrl; sleep 20
+export SWAYSOCK=$(ls "$XDG_RUNTIME_DIR"/sway-ipc.*.sock | head -1)
+# Click in the editor. The pause gives IntelliJ time to notice the new virtual keyboard.
+swaymsg seat - cursor set 800 480; wlrctl pointer click left; sleep 1; grim "$OUT/$name-clicked.png"
+wtype -s 1000 -M ctrl -M shift -s 100 -k a -s 100 -m shift -m ctrl; sleep 4; grim "$OUT/$name-key.png"; sleep 16
 grim "$OUT/$name-2-remapper.png"
 grep -E "toolkit:|JCEF has been started|chromium args|JBUIScale - System" -i "$work/log/idea.log" | cut -c1-900
 node -e '

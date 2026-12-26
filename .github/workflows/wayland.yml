@@ -24,7 +24,7 @@ jobs:
       - run: npm run build
       - run: ./gradlew buildPlugin
         working-directory: apps/intellij
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sway grim wtype libnss3 libatk-bridge2.0-0 libcups2 libxkbcommon0 libgbm1 fonts-inter fonts-jetbrains-mono
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq sway grim wtype wlrctl libnss3 libatk-bridge2.0-0 libcups2 libxkbcommon0 libgbm1 fonts-inter fonts-jetbrains-mono
       - run: |
           mkdir -p /tmp/ide
           curl -sSfL "https://download.jetbrains.com/idea/idea-$TOUR_IDE.tar.gz" | tar -xz -C /tmp/ide --strip-components=1
