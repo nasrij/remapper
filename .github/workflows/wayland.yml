@@ -12,8 +12,13 @@ jobs:
   wayland:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        scale: ['1', '1.5', '2']
     env:
       TOUR_IDE: '2026.3'
+      SCALE: ${{ matrix.scale }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,8 +39,8 @@ jobs:
       - name: Save the pictures to a branch
         if: always()
         run: |
-          cd dist/ide && git init -q -b ide-pictures-wayland
+          cd dist/ide && git init -q -b "ide-pictures-wayland-$SCALE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Pictures from run ${{ github.run_id }}"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ide-pictures-wayland
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "ide-pictures-wayland-$SCALE"

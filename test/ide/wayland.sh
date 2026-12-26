@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Opens Remapper on a virtual Wayland screen at 200%, and checks that it fills its tab. See WaylandBrowserFix.kt.
-# Usage: wayland.sh <plugin zip> <name for the pictures>
+# Opens Remapper on a virtual scaled Wayland screen, and checks that it fills its tab. See WaylandBrowserFix.kt.
+# Usage: SCALE=2 wayland.sh <plugin zip> <name for the pictures>
 set -u
 cd "$(dirname "$0")/../.."
 zip=$(realpath "$1") name=$2 work=/tmp/wl-$2
@@ -8,9 +8,10 @@ export OUT="$PWD/dist/ide" XDG_RUNTIME_DIR=/tmp/xdg-$2 WLR_BACKENDS=headless WLR
 unset DISPLAY
 mkdir -p "$OUT" "$work/plugins" "$work/config/options" /tmp/demo-shop "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
 node test/ide/samples.mjs /tmp/demo-shop
-cat > "$work/sway" <<'X'
+size=$(node -p "[1440, 912].map((n) => n * $SCALE).join('x')")
+cat > "$work/sway" <<X
 xwayland disable
-output HEADLESS-1 resolution 2880x1824 scale 2
+output HEADLESS-1 resolution $size scale $SCALE
 default_border none
 X
 sway -c "$work/sway" > "$OUT/$name-sway.log" 2>&1 &
