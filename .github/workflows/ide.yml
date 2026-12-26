@@ -1,0 +1,30 @@
+name: Try in IntelliJ
+
+# Opens the plugin in a real IntelliJ, uses it and keeps the pictures. Start it by hand, or push to a branch called listing.
+on:
+  workflow_dispatch:
+  push:
+    branches: [listing]
+
+permissions:
+  contents: read
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: npm ci
+      - run: npm run build
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox xdotool imagemagick fonts-inter fonts-jetbrains-mono libnss3 libatk-bridge2.0-0 libcups2 libxkbcommon0 libgbm1
+      - run: ./test/ide/run.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ide-tour
+          path: dist/ide
