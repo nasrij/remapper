@@ -17,7 +17,11 @@ mkdir -p "$work/ide" "$work/plugins"
 curl --silent --show-error --fail --location "https://download.jetbrains.com/idea/ideaIC-$TOUR_IDE.tar.gz" | tar -xz -C "$work/ide" --strip-components=1 || exit 1
 unzip -q apps/intellij/build/distributions/*.zip -d "$work/plugins"
 printf 'idea.%s.path=%s\n' config "$work/config" system "$work/system" plugins "$work/plugins" log "$work/log" > "$work/idea.properties"
+mkdir -p "$work/config/options"
+# No pop-up messages over the pictures. An existing settings folder also skips the question to import settings.
+echo '<application><component name="NotificationConfiguration" show-balloons="false" /></application>' > "$work/config/options/notifications.xml"
 cat > "$work/vmoptions" <<'X'
+-Didea.initially.ask.config=never
 -Xmx2g
 -Djb.consents.confirmation.enabled=false
 -Djb.privacy.policy.text=<!--999.999-->
@@ -32,7 +36,7 @@ node test/ide/tour.mjs
 code=$?
 import -window root "$OUT/last.png"
 if [ -f "$OUT/drag.mkv" ]; then
-  ffmpeg -loglevel error -y -i "$OUT/drag.mkv" -vf "setpts=0.62*PTS,fps=9,scale=1200:760:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" "$OUT/drag.gif"
+  ffmpeg -loglevel error -y -i "$OUT/drag.mkv" -vf "setpts=0.9*PTS,fps=8,scale=1200:760:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" "$OUT/drag.gif"
   rm "$OUT/drag.mkv"; ls -la "$OUT/drag.gif"
 fi
 cp "$work/log/idea.log" "$OUT/"
