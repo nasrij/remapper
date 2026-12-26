@@ -18,8 +18,8 @@ curl --silent --show-error --fail --location "https://download.jetbrains.com/ide
 unzip -q apps/intellij/build/distributions/*.zip -d "$work/plugins"
 printf 'idea.%s.path=%s\n' config "$work/config" system "$work/system" plugins "$work/plugins" log "$work/log" > "$work/idea.properties"
 mkdir -p "$work/config/options"
-# No pop-up messages over the pictures. An existing settings folder also skips the question to import settings.
-echo '<application><component name="NotificationConfiguration" show-balloons="false" /></application>' > "$work/config/options/notifications.xml"
+# An existing settings folder skips the question to import settings.
+echo '<application />' > "$work/config/options/other.xml"
 cat > "$work/vmoptions" <<'X'
 -Didea.initially.ask.config=never
 -Xmx2g
@@ -31,6 +31,8 @@ cat > "$work/vmoptions" <<'X'
 -Dide.browser.jcef.debug.port=9222
 -Dide.browser.jcef.sandbox.enable=false
 X
+# This version only lets a script read the built-in browser in internal mode.
+case "$TOUR_IDE" in 2024.1*) echo "-Didea.is.internal=true" >> "$work/vmoptions" ;; esac
 IDEA_PROPERTIES="$work/idea.properties" IDEA_VM_OPTIONS="$work/vmoptions" "$work/ide/bin/idea.sh" /tmp/demo-shop > "$OUT/ide.log" 2>&1 &
 node test/ide/tour.mjs
 code=$?

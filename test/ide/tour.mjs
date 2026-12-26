@@ -67,6 +67,7 @@ await until('IntelliJ to open the project', () => x('search', '--onlyvisible', '
 await sleep(75000); shot('a-started');
 key('Escape'); await sleep(500);
 await open('addresses.json'); await sleep(2000);
+await action('Close All Notifications'); shot('e-close-messages'); key('Return'); await sleep(1500); key('Escape'); await sleep(500);
 x('mousemove', 760, 330); x('click', 3); await sleep(2000); shot('2-right-click'); key('Escape'); await sleep(500);
 await action('Open in Remapper'); shot('b-find-action'); key('Return'); await sleep(4000);
 await until('the Remapper screen', connect, 40);
