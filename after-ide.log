@@ -1,0 +1,52 @@
+No such schema “org.gnome.desktop.interface”
+No such schema “org.gnome.desktop.interface”
+JCEF(36:08:100): initialized file logger, severity=LOGSEVERITY_INFO, path='/tmp/wl-after/log/jcef_3766.log'
+Initialize cef_server logger: level=debug file='/tmp/wl-after/log/jcef_3766.log'
+[4206:4206:1226/233608.142048:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:45] drmGetDevices2() has not found any devices: No such file or directory (2)
+[4206:4215:1226/233608.257449:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4215:1226/233608.258133:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4215:1226/233608.261607:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4236:4236:1226/233608.272056:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:45] drmGetDevices2() has not found any devices: No such file or directory (2)
+[4206:4215:1226/233608.295523:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4215:1226/233608.316660:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+
+DevTools listening on ws://127.0.0.1:9222/devtools/browser/d7ca4511-4bdf-4d5c-9823-53bd7f6c2e57
+[4206:4206:1226/233608.319335:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4215:1226/233608.319418:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4206:1226/233608.319438:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4215:1226/233608.319460:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4206:1226/233608.319675:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4206:1226/233608.322630:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4206:1226/233608.328789:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4206:1226/233608.330996:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4206:1226/233608.332061:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4215:1226/233608.332273:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4206:1226/233608.336346:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.UPower was not provided by any .service files
+[4206:4206:1226/233608.338392:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4215:1226/233608.338454:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4206:1226/233608.341409:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[4206:4215:1226/233608.342631:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[4206:4206:1226/233608.346907:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+Exception in thread "WLToolkit-Shutdown-Thread" java.lang.AssertionError
+	at com.intellij.ui.GuiUtils.removePotentiallyLeakingReferences(GuiUtils.java:302)
+	at com.intellij.openapi.wm.impl.status.InfoAndProgressPanel$InfoAndProgressPanelImpl.removeNotify(InfoAndProgressPanel.kt:727)
+	at java.desktop/java.awt.Container.removeNotify(Container.java:2822)
+	at java.desktop/javax.swing.JComponent.removeNotify(JComponent.java:4871)
+	at java.desktop/java.awt.Container.removeNotify(Container.java:2822)
+	at java.desktop/javax.swing.JComponent.removeNotify(JComponent.java:4871)
+	at java.desktop/java.awt.Container.removeNotify(Container.java:2822)
+	at java.desktop/javax.swing.JComponent.removeNotify(JComponent.java:4871)
+	at java.desktop/java.awt.Container.removeNotify(Container.java:2822)
+	at java.desktop/javax.swing.JComponent.removeNotify(JComponent.java:4871)
+	at java.desktop/java.awt.Container.removeNotify(Container.java:2822)
+	at java.desktop/javax.swing.JComponent.removeNotify(JComponent.java:4871)
+	at java.desktop/javax.swing.JRootPane.removeNotify(JRootPane.java:721)
+	at com.intellij.openapi.wm.impl.IdeRootPane.removeNotify(IdeRootPane.kt:95)
+	at java.desktop/java.awt.Container.removeNotify(Container.java:2822)
+	at java.desktop/java.awt.Window.removeNotify(Window.java:770)
+	at java.desktop/java.awt.Frame.removeNotify(Frame.java:1049)
+	at java.desktop/sun.awt.wl.WLToolkit.lambda$registerShutdownHook$1(WLToolkit.java:217)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.desktop/sun.awt.wl.WLToolkit.lambda$registerShutdownHook$0(WLToolkit.java:214)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+	at java.base/jdk.internal.misc.InnocuousThread.run(InnocuousThread.java:148)
