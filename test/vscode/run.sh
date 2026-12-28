@@ -10,7 +10,6 @@ node test/ide/samples.mjs /tmp/demo-code
 curl --silent --show-error --fail --location "https://update.code.visualstudio.com/$VSCODE/linux-x64/stable" | tar -xz -C "$WORK/app" --strip-components=1 || exit 1
 echo '{"workbench.startupEditor":"none","telemetry.telemetryLevel":"off","update.mode":"none","security.workspace.trust.enabled":false,"extensions.ignoreRecommendations":true,"chat.disableAIFeatures":true,"workbench.secondarySideBar.defaultVisibility":"hidden","window.dialogStyle":"custom"}' > "$WORK/user/User/settings.json"
 "$WORK/app/bin/code" --no-sandbox --user-data-dir "$WORK/user" --extensions-dir "$WORK/ext" --install-extension dist/remapper.vsix || exit 1
-"$WORK/app/code" --no-sandbox --disable-gpu --remote-debugging-port=9333 --user-data-dir "$WORK/user" --extensions-dir "$WORK/ext" --skip-welcome --skip-release-notes --disable-workspace-trust /tmp/demo-code > "$OUT/code.log" 2>&1 &
 node test/vscode/tour.mjs; code=$?
 import -window root "$OUT/last.png"
 exit $code

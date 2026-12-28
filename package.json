@@ -21,7 +21,6 @@
     "fflate": "^0.8.4",
     "papaparse": "^5.7.2",
     "playwright-core": "^1.66.1",
-    "playwright-core-old": "npm:playwright-core@^1.40.1",
     "preact": "^11.3.0",
     "typescript": "5.9",
     "vitest": "^5.1.2",
