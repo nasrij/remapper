@@ -3,12 +3,16 @@
   "displayName": "Remapper: JSON, XML and YAML",
   "description": "Restructure JSON, XML, YAML, CSV and Excel data by dragging fields. Works offline.",
   "version": "0.2.0",
-  "publisher": "your-publisher-id",
+  "publisher": "nasrij",
+  "icon": "icon.png",
+  "galleryBanner": { "color": "#0A0A0A", "theme": "dark" },
+  "homepage": "https://nasrij.github.io/remapper/",
+  "bugs": { "url": "https://github.com/nasrij/remapper/issues" },
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/nasrij/remapper.git", "directory": "apps/vscode" },
   "engines": { "vscode": "^1.85.0" },
-  "categories": ["Other", "Formatters"],
-  "keywords": ["json", "xml", "yaml", "csv", "transform", "mapping", "convert"],
+  "categories": ["Formatters", "Visualization", "Other"],
+  "keywords": ["json", "xml", "yaml", "csv", "excel", "transform", "mapping", "convert", "drag and drop"],
   "main": "./dist/extension.cjs",
   "activationEvents": [],
   "contributes": {
@@ -23,5 +27,5 @@
       "commandPalette": [{ "command": "remapper.openWith", "when": "editorIsOpen" }]
     }
   },
-  "files": ["dist", "README.md", "LICENSE"]
+  "files": ["dist", "README.md", "LICENSE", "icon.png"]
 }

@@ -1,0 +1,39 @@
+name: Try in VS Code
+
+# Installs the extension in a real VS Code, uses it and keeps the pictures. Runs when the extension changes, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, vscode-marketplace]
+    paths: ['apps/vscode/**', 'packages/**', 'test/vscode/**']
+
+permissions:
+  contents: write
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported version and the newest.
+        vscode: ['1.85.2', 'latest']
+    env:
+      VSCODE: ${{ matrix.vscode }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run package:vscode
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox xdotool xclip imagemagick fonts-inter fonts-jetbrains-mono libnss3 libatk-bridge2.0-0 libcups2 libxkbcommon0 libgbm1 libgtk-3-0
+      - run: ./test/vscode/run.sh
+      - name: Save the pictures to a branch
+        if: always()
+        run: |
+          cd dist/vscode && git init -q -b "vscode-pictures-$VSCODE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Pictures from run ${{ github.run_id }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "vscode-pictures-$VSCODE"

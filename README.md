@@ -50,7 +50,7 @@ If a test or build fails, nothing is released. Every push and pull request also 
 
 The listing text, tags and pictures are in [`apps/intellij/marketplace`](apps/intellij/marketplace/README.md).
 
-**VS Code:** replace `your-publisher-id` in `apps/vscode/package.json` with your publisher ID first.
+**VS Code:** tick **Also publish to VS Code Marketplace** when you run a release. It needs no secret, but the publisher `nasrij` needs a Trusted Publishing policy at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) for repository `nasrij/remapper` and workflow `release.yml`. The listing text is `apps/vscode/README.md`.
 
 ## License
 
