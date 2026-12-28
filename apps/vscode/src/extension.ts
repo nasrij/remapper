@@ -76,6 +76,9 @@ async function handle(m: ToHost) {
       return;
     case 'copy':
       return vscode.env.clipboard.writeText(m.text);
+    case 'paste':
+      panel?.webview.postMessage({ type: 'clipboard', text: await vscode.env.clipboard.readText() } satisfies FromHost);
+      return;
     case 'open': {
       const doc = await vscode.workspace.openTextDocument({ content: m.text, language: m.format === 'csv' ? 'plaintext' : m.format });
       await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);

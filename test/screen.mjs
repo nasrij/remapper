@@ -55,6 +55,15 @@ await step('save the mapping, reload, and it is still there', async () => {
   await p.setInputFiles('#open-mapping', tmpdir() + '/m.remap.json'); await paste('<shop><item id="5"><n>Hat</n></item></shop>');
   assert.deepEqual(await json(), [{ n: 'Hat', id: 5 }]);
 });
+await step('Paste button', async () => {
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const put = (t) => p.evaluate((t) => navigator.clipboard.writeText(t), t), press = async () => { await p.getByRole('button', { name: 'Paste', exact: true }).click(); await p.waitForTimeout(200); };
+  await put('- a: 1\n- a: 2\n- a: 3'); await press(); assert.match(await p.locator('.input .bar').innerText(), /YAML[\s\S]*clipboard, 3 items/);
+  await put('just some words'); await press(); assert.match(await p.locator('.note').innerText(), /your data was kept/); assert.match(await p.locator('.input .bar').innerText(), /3 items/);
+  await put('name\tzip\nAnna\t01234'); await press(); assert.match(await p.locator('.input .bar').innerText(), /CSV[\s\S]*1 row/);
+  await p.evaluate(() => { navigator.clipboard.readText = () => Promise.reject(new Error('no')); }); await press();
+  assert.match(await p.locator('.note').innerText(), /Ctrl\+V/); assert.equal(await p.evaluate(() => document.activeElement.id), 'in-text');
+});
 await step('typing broken JSON shows where', async () => { await p.getByRole('tab', { name: 'Text' }).click(); await p.fill('#in-text', '{"a": 1,\n "b" 2}'); await p.waitForTimeout(100); assert.match(await p.locator('.input .error').innerText(), /line 2/); });
 await step('markup in data stays text', async () => { await paste('[{"x<img src=q onerror=window.hacked=1>":"<img src=q onerror=window.hacked=1>"}]'); await p.getByRole('button', { name: 'Use all fields' }).click(); for (const f of ['xml', 'yaml', 'csv', 'json']) { await p.selectOption('#out-format', f); await p.waitForTimeout(60); } assert.equal(await p.evaluate(() => window.hacked), undefined); });
 await step('every example works', async () => { for (const i of ['0', '1', '2']) { await p.selectOption('#sample', i); await p.waitForTimeout(150); const t = await text(); assert.equal(await p.locator('.issues, .error').count(), 0); console.log('     ' + t.replace(/\s+/g, ' ').slice(0, 170)); } });

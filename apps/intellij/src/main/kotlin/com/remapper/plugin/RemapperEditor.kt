@@ -31,6 +31,7 @@ import com.intellij.ui.jcef.JBCefBrowser
 import com.intellij.ui.jcef.JBCefBrowserBase
 import com.intellij.ui.jcef.JBCefJSQuery
 import java.awt.Color
+import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
 import java.beans.PropertyChangeListener
 import java.util.Base64
@@ -95,6 +96,10 @@ class RemapperEditor(private val project: Project, private val tab: RemapperFile
                 tab.connect { post(it) }
             }
             "copy" -> CopyPasteManager.getInstance().setContents(StringSelection(text("text")))
+            "paste" -> post(JsonObject().apply {
+                addProperty("type", "clipboard")
+                addProperty("text", CopyPasteManager.getInstance().getContents<String>(DataFlavor.stringFlavor) ?: "")
+            })
             "open" -> {
                 val extension = text("format")
                 val type = FileTypeManager.getInstance().getFileTypeByExtension(extension)

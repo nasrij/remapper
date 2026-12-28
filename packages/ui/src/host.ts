@@ -2,11 +2,14 @@
 export type FromHost =
   | { type: 'load'; name: string; text?: string; base64?: string; canReplace?: boolean }
   | { type: 'mapping'; text: string }
+  /** The answer to 'paste'. */
+  | { type: 'clipboard'; text: string }
   | { type: 'theme'; vars: Record<string, string>; dark: boolean }
   | { type: 'notice'; text: string };
 export type ToHost =
   | { type: 'ready' }
   | { type: 'copy'; text: string }
+  | { type: 'paste' }
   | { type: 'save'; name: string; text?: string; base64?: string }
   | { type: 'open'; text: string; format: string }
   | { type: 'replace'; text: string };
@@ -14,6 +17,8 @@ export type ToHost =
 export interface Host {
   kind: 'web' | 'editor';
   copy(text: string): Promise<void>;
+  /** Reads the clipboard. In an editor this gives nothing, and the text arrives as a 'clipboard' message. */
+  paste(): Promise<string | void>;
   /** Resolves to a message for the user, or nothing. */
   save(name: string, data: string | Uint8Array): Promise<string | void>;
   open?(text: string, format: string): void;
@@ -49,6 +54,7 @@ function editorHost(post: (m: ToHost) => void, listen: (fn: (m: FromHost) => voi
   return {
     kind: 'editor',
     copy: async (text) => post({ type: 'copy', text }),
+    paste: async () => post({ type: 'paste' }),
     save: async (name, data) => post(typeof data === 'string' ? { type: 'save', name, text: data } : { type: 'save', name, base64: toBase64(data) }),
     open: (text, format) => post({ type: 'open', text, format }),
     replace: (text) => post({ type: 'replace', text }),
@@ -63,6 +69,7 @@ function webHost(): Host {
   if (inClaude) window.claude.use('downloads').then((d: any) => { downloads = d; }, () => {});
   return {
     kind: 'web',
+    paste: async () => navigator.clipboard.readText(),
     async copy(text) {
       try { await navigator.clipboard.writeText(text); } catch {
         const t = document.createElement('textarea');

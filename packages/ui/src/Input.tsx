@@ -8,13 +8,13 @@ export const FORMAT_NAMES: Record<Format, string> = { json: 'JSON', xml: 'XML', 
 interface Props {
   text: string; file: string | null; format: Format | null; forced: Format | null; parsed: Parsed | null; error: string | null;
   options: InputOptions; used: Set<string>; tab: 'text' | 'fields'; setTab(t: 'text' | 'fields'): void;
-  onText(t: string, pasted: boolean): void; onFile(f: File): void; onFormat(f: Format | null): void; onOptions(o: InputOptions): void;
+  onText(t: string, pasted: boolean): void; onFile(f: File): void; onPaste(): void; onFormat(f: Format | null): void; onOptions(o: InputOptions): void;
   onAdd(s: SNode): void; startDrag(e: PointerEvent, d: Drag): void;
 }
 
 function count(p: Parsed): string {
-  if (p.format === 'csv' || p.format === 'xlsx') return Array.isArray(p.data) ? `${p.data.length.toLocaleString()} rows` : `${p.schema.props.size} sheets`;
-  return Array.isArray(p.data) ? `${p.data.length.toLocaleString()} items` : 'one object';
+  if (p.format === 'csv' || p.format === 'xlsx') return Array.isArray(p.data) ? `${p.data.length.toLocaleString()} ${p.data.length === 1 ? 'row' : 'rows'}` : `${p.schema.props.size} sheets`;
+  return Array.isArray(p.data) ? `${p.data.length.toLocaleString()} ${p.data.length === 1 ? 'item' : 'items'}` : 'one object';
 }
 
 export function InputPanel(p: Props) {
@@ -28,6 +28,7 @@ export function InputPanel(p: Props) {
           <button role="tab" id="tab-fields" aria-selected={p.tab === 'fields'} disabled={!p.parsed} onClick={() => p.setTab('fields')}>Fields</button>
           <button role="tab" id="tab-text" aria-selected={p.tab === 'text'} onClick={() => p.setTab('text')}>Text</button>
         </div>
+        <button class="btn" title="Paste data from the clipboard" onClick={p.onPaste}>Paste</button>
         <label class="btn file">Open file<input id="open-file" type="file" accept=".json,.jsonl,.ndjson,.xml,.yaml,.yml,.csv,.tsv,.xlsx,.xlsm,.txt" onChange={(e) => { const f = e.currentTarget.files?.[0]; if (f) p.onFile(f); e.currentTarget.value = ''; }} /></label>
       </header>
       <div class="bar">

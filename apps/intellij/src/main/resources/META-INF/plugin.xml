@@ -6,6 +6,7 @@
     <p>Restructure JSON, XML, YAML, CSV and Excel data by dragging fields into the shape you want.</p>
     <ul>
       <li>Right-click a file or selected text and choose <b>Open in Remapper</b>. The format is detected for you.</li>
+      <li>Or paste data from the clipboard, including cells copied from Excel.</li>
       <li>Drag fields to nest, rename, reorder or join them, and see the result right away.</li>
       <li>Turn lists into objects, objects into lists, or a list of objects into a list of single values.</li>
       <li>Filter, sort and group lists, and use formulas for text, numbers, dates and conditions.</li>

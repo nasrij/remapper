@@ -84,6 +84,8 @@ export function App({ host }: { host: Host }) {
       if (keep && !isSample) opts = inOpts;
       else schema = E.readData(d.bytes ?? d.text!, f, nextOpts).schema;
     } catch { /* the message is shown by the reader */ }
+    // Other data than the editor sent: its text must not be replaced with this result.
+    setCanReplace(false);
     setInOpts(opts); setForced(null); setText(d.text ?? ''); setBytes(d.bytes ?? null); setFile(d.file ?? null); setSel(null);
     setTab(schema ? 'fields' : 'text');
     if (schema && root && (isSample || !keep)) {
@@ -173,19 +175,33 @@ export function App({ host }: { host: Host }) {
     try { say(host.save(`${base}-mapped.${EXT[out]}`, out === 'xlsx' ? E.writeExcel(result.value, outOpts) : result.text), ''); } catch (e) { setNote({ text: (e as Error).message }); }
   };
   const saveMapping = () => say(host.save(`${base}.remap.json`, E.writeMapping(mapping())), '');
+  /** From the Paste button. Text that is not data never replaces what is already open. */
+  const pasteText = (t: string) => {
+    if (!t.trim()) { setNote({ text: 'There is no text on the clipboard. Copy your data first.' }); return; }
+    try { E.detectFormat(t); } catch { if (text.trim() || bytes) { setNote({ text: 'The clipboard does not contain JSON, XML, YAML or CSV, so your data was kept.' }); return; } }
+    load({ text: t, file: 'clipboard' });
+  };
+  const paste = () => host.paste().then((t) => { if (typeof t === 'string') pasteText(t); }, () => {
+    // Some browsers and viewers only allow the person's own paste.
+    setTab('text');
+    requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>('#in-text')?.select());
+    setNote({ text: 'Your browser did not allow this button. Press Ctrl+V (Cmd+V on a Mac), or hold the text field and choose Paste.' });
+  });
   const openSample = (s: Sample) => {
+    setCanReplace(false);
     lastGood.current = null;
     setInOpts({}); setForced(null); setText(s.text); setBytes(null); setFile(null); setSel(null); setTab('fields'); setOut(s.out); setOutOpts({});
     h.set(s.build(E.readData(s.text, s.format).schema)); setIsSample(true);
   };
 
-  const live = useRef({ load, openFile, openMapping, h, canSave: false });
-  live.current = { load, openFile, openMapping, h, canSave: !!root };
+  const live = useRef({ load, pasteText, openFile, openMapping, h, canSave: false });
+  live.current = { load, pasteText, openFile, openMapping, h, canSave: !!root };
   useEffect(() => {
     host.onMessage((m) => {
       const l = live.current;
       if (m.type === 'load') { l.load(m.base64 ? { bytes: fromBase64(m.base64), file: m.name } : { text: m.text ?? '', file: m.name }); setCanReplace(!!m.canReplace); }
       else if (m.type === 'mapping') l.openMapping(m.text);
+      else if (m.type === 'clipboard') l.pasteText(m.text);
       else if (m.type === 'notice') setNote({ text: m.text });
       else if (m.type === 'theme') { for (const [k, v] of Object.entries(m.vars)) document.documentElement.style.setProperty(k, v); document.documentElement.dataset.theme = m.dark ? 'dark' : 'light'; }
     });
@@ -218,7 +234,7 @@ export function App({ host }: { host: Host }) {
       </header>
       <main>
         <InputPanel text={text} file={file} format={read.format} forced={forced} parsed={parsed} error={read.error} options={inOpts} used={used} tab={tab} setTab={setTab}
-          onText={(t, pasted) => { if (pasted) load({ text: t }); else { setText(t); setBytes(null); setFile(null); setTab('text'); setIsSample(false); } }} onFile={openFile} onFormat={setForced} onOptions={setInOpts} onAdd={addField} startDrag={dnd.start} />
+          onText={(t, pasted) => { if (pasted) load({ text: t }); else { setText(t); setBytes(null); setFile(null); setTab('text'); setIsSample(false); } }} onFile={openFile} onPaste={paste} onFormat={setForced} onOptions={setInOpts} onAdd={addField} startDrag={dnd.start} />
         <OutputPanel root={root} parsed={parsed} sel={sel} select={setSel} issues={result.issues} outXml={keepAttr} update={update} useAll={() => { update(E.firstDrop(parsed!.schema, keepAttr)); setSel(null); }} drag={dnd.drag} over={dnd.over} startDrag={dnd.start} />
         <PreviewPanel text={result.text} table={result.table} hasOutput={result.value !== undefined} error={result.error} format={out} options={outOpts} issues={result.issues} busy={false} setFormat={setOut} setOptions={setOutOpts}
           copy={() => say(host.copy(result.text), 'Copied')} download={download} select={setSel} host={host} canReplace={canReplace} />

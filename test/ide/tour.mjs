@@ -118,5 +118,18 @@ await remap('shop.yml'); await sleep(7500);
 await drag(field('name'), ['.dropzone']); await drag(field('city'), node('Output')); shot('f-yaml');
 assert.deepEqual(await result(), [{ name: 'Alice Example', city: 'Berlin' }, { name: 'Karim Example', city: 'Paris' }]);
 console.log('ok   YAML');
+
+// ---- the clipboard: copy a CSV in the editor, then paste it over the open YAML with the button and with the keyboard
+await open('people.csv'); key('ctrl+a'); key('ctrl+c'); await sleep(500);
+const about = () => page(() => document.querySelector('.input .bar').innerText);
+for (const how of ['button', 'keyboard']) {
+  await remap('shop.yml'); assert.match(await about(), /shop\.yml/);
+  assert.equal(await page(() => document.querySelector('.preview').innerText.includes('Replace original') || !document.querySelector('.node')), true);
+  if (how === 'button') await click('.input header button', 'Paste'); else { await click('h1'); key('ctrl+v'); }
+  await sleep(1500); if (how === 'button') { await away(); shot('g-paste'); }
+  assert.match(await about(), /4 rows/);
+  assert.equal(await page(() => document.querySelector('.preview').innerText.includes('Replace original')), false);
+  console.log(`ok   paste with the ${how}`);
+}
 console.log('done');
 process.exit(0);
