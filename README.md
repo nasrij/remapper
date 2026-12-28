@@ -40,6 +40,8 @@ To release, open **Actions > Release > Run workflow** on GitHub and choose patch
 3. creates a GitHub release with the VS Code extension, the IntelliJ plugin and the offline page
 4. updates the web app on GitHub Pages
 
+To put the website from the latest release online again without a new version, run **Actions > Website**.
+
 If a test or build fails, nothing is released. Every push and pull request also runs the tests and builds.
 
 ## Publishing to the marketplaces
