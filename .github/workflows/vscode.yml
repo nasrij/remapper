@@ -4,7 +4,7 @@ name: Try in VS Code
 on:
   workflow_dispatch:
   push:
-    branches: [main, vscode-marketplace]
+    branches: [main]
     paths: ['apps/vscode/**', 'packages/**', 'test/vscode/**']
 
 permissions:
