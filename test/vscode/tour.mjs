@@ -1,10 +1,11 @@
-import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+// VS Code 1.85 is built on a browser from 2023, which newer versions of this tool cannot connect to.
+const { chromium } = (await import(process.env.VSCODE.startsWith('1.85') ? 'playwright-core-old' : 'playwright-core')).default;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = (n) => execFileSync('import', ['-window', 'root', `${process.env.OUT}/${n}.png`]);
-const until = async (what, fn, seconds = 40) => { for (let i = 0; i < seconds * 2; i++) { try { const v = await fn(); if (v) return v; } catch { /* not yet */ } await sleep(500); } throw new Error(`Waited too long for: ${what}`); };
+const until = async (what, fn, seconds = 40) => { let last = ''; for (let i = 0; i < seconds * 2; i++) { try { const v = await fn(); if (v) return v; } catch (e) { last = e.message; } await sleep(500); } throw new Error(`Waited too long for: ${what}. ${last}`); };
 const b = await until('VS Code', () => chromium.connectOverCDP('http://127.0.0.1:9333'), 60);
 const p = await until('its window', () => b.contexts()[0].pages().find((p) => p.url().includes('workbench')));
 await p.waitForSelector('.monaco-workbench'); await sleep(5000);
