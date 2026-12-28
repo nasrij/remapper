@@ -2,7 +2,7 @@
   "name": "remapper",
   "displayName": "Remapper: JSON, XML and YAML",
   "description": "Restructure JSON, XML, YAML, CSV and Excel data by dragging fields. Works offline.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "nasrij",
   "icon": "icon.png",
   "galleryBanner": { "color": "#0A0A0A", "theme": "dark" },
