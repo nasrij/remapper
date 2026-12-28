@@ -1,0 +1,4 @@
+
+(java:4518): dbind-WARNING **: 18:31:49.230: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+
+DevTools listening on ws://127.0.0.1:9222/devtools/browser/97a95ebd-ccde-4c29-abbf-716bde0f0e11
