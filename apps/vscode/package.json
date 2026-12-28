@@ -10,7 +10,7 @@
   "bugs": { "url": "https://github.com/nasrij/remapper/issues" },
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/nasrij/remapper.git", "directory": "apps/vscode" },
-  "engines": { "vscode": "^1.85.0" },
+  "engines": { "vscode": "^1.100.0" },
   "categories": ["Formatters", "Visualization", "Other"],
   "keywords": ["json", "xml", "yaml", "csv", "excel", "transform", "mapping", "convert", "drag and drop"],
   "main": "./dist/extension.cjs",

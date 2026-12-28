@@ -1,21 +1,15 @@
-import { _electron, chromium } from 'playwright-core';
+import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const shot = (n) => execFileSync('import', ['-window', 'root', `${process.env.OUT}/${n}.png`]);
 const until = async (what, fn, seconds = 40) => { let last = ''; for (let i = 0; i < seconds * 2; i++) { try { const v = await fn(); if (v) return v; } catch (e) { last = e.message; } await sleep(500); } throw new Error(`Waited too long for: ${what}. ${last}`); };
-const { WORK, VSCODE } = process.env;
+const { WORK } = process.env;
 const args = ['--no-sandbox', '--disable-gpu', '--user-data-dir', `${WORK}/user`, '--extensions-dir', `${WORK}/ext`, '--skip-welcome', '--skip-release-notes', '--disable-workspace-trust', '/tmp/demo-code'];
-let p;
-if (VSCODE.startsWith('1.85')) {
-  // Its browser is too old to connect to from outside, so the tool starts it.
-  p = await (await _electron.launch({ executablePath: `${WORK}/app/code`, args })).firstWindow();
-} else {
-  spawn(`${WORK}/app/code`, ['--remote-debugging-port=9333', ...args], { stdio: 'ignore', detached: true }).unref();
-  const b = await until('VS Code', () => chromium.connectOverCDP('http://127.0.0.1:9333'), 60);
-  p = await until('its window', () => b.contexts()[0].pages().find((p) => p.url().includes('workbench')));
-}
+spawn(`${WORK}/app/code`, ['--remote-debugging-port=9333', ...args], { stdio: 'ignore', detached: true }).unref();
+const b = await until('VS Code', () => chromium.connectOverCDP('http://127.0.0.1:9333'), 60);
+const p = await until('its window', () => b.contexts()[0].pages().find((p) => p.url().includes('workbench')));
 await p.waitForSelector('.monaco-workbench'); await sleep(5000);
 execFileSync('xdotool', ['search', '--onlyvisible', '--class', 'code', 'windowsize', '%@', '1440', '912', 'windowmove', '%@', '0', '0']); await sleep(1500);
 
